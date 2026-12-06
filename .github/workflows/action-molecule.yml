@@ -56,7 +56,7 @@ jobs:
           - ubuntu2404
           - ubuntu2604
         ansible_core_version:
-          - 2.16
+          - "2.16"
           - latest
         exclude:
           - distro: rockylinux8
@@ -67,18 +67,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.ansible_core_version == 'latest' && '3.x' || '3.12' }}
+
       - name: Install test dependencies (specific version)
-        run: pip3 install ansible-core==${{ matrix.ansible_core_version }} molecule-plugins[docker] jmespath
+        run: pip3 install ansible-core~=${{ matrix.ansible_core_version }}.0 molecule-plugins[docker] jmespath
         if: matrix.ansible_core_version != 'latest'
 
       - name: Install test dependencies (latest version)
         run: pip3 install ansible-core molecule-plugins[docker] jmespath
         if: matrix.ansible_core_version == 'latest'
-
-      - name: Secrets to env
-        uses: oNaiPs/secrets-to-env-action@v1.8
-        with:
-          secrets: "${{ toJSON(secrets) }}"
 
       - name: Run Molecule tests
         run: molecule test --all

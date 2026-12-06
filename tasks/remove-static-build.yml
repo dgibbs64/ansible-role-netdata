@@ -20,7 +20,6 @@
       failed_when: false
 
     # Native netdata must be removed first for netdata-uninstaller.sh to remove static build
-    # The netdata user is kept until the uninstaller has run, as the uninstaller needs it
     - name: "Remove native netdata"
       ansible.builtin.include_tasks: remove.yml
       vars:

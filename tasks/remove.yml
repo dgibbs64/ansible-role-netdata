@@ -50,3 +50,4 @@
     createhome: false
     home: "/var/lib/netdata"
     state: absent
+  when: netdata_remove_service_user | default(true)
